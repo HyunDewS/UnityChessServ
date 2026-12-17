@@ -84,3 +84,7 @@ _backup_before_claude_20261215/
 Logs/
 # 프로젝트 파일은 빌드에 필요하므로 포함
 !UnityChessServ/UnityChessServ.csproj
+
+# 테스트 프로젝트 파일 포함, 파이썬 캐시 제외
+!Tests/EngineTests/EngineTests.csproj
+__pycache__/

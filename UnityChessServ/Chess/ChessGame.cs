@@ -138,6 +138,26 @@ public class ChessGame
     }
 
     /// <summary>
+    /// 기보 표기(SAN, 예: "Nf3", "exd5", "O-O", "e8=Q+")로 수를 둔다. 저장된 기보를 다시 볼 때 사용.
+    /// 체크/메이트 기호(+, #)와 "0-0" 같은 숫자 0 캐슬링 표기도 받아 준다.
+    /// </summary>
+    public bool TryMakeSanMove(string san)
+    {
+        if (IsGameOver || string.IsNullOrWhiteSpace(san)) return false;
+
+        string wanted = san.Trim().TrimEnd('+', '#', '!', '?').Replace("0-0-0", "O-O-O").Replace("0-0", "O-O");
+        foreach (var move in GetAllLegalMoves())
+        {
+            if (BuildSanWithoutSuffix(move) == wanted)
+            {
+                ApplyMove(move);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
     /// from -> to 이동이 프로모션인지 (UI에서 승격 기물 선택 창을 띄울지 판단)
     /// </summary>
     public bool IsPromotionMove(Position from, Position to)

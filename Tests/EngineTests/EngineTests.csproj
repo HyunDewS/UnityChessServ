@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    규칙 엔진 테스트. 서버의 Chess 폴더 코드를 그대로 가져와 컴파일한다.
+    (Unity 클라이언트의 Assets/Scripts/Chess와 같은 파일)
+    실행: 저장소 최상위에서 dotnet run, 프로젝트 경로 Tests/EngineTests
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../UnityChessServ/Chess/*.cs" Link="Chess/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

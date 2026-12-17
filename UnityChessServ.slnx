@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="UnityChessServ/UnityChessServ.csproj" />
+  <Folder Name="/Tests/">
+    <Project Path="Tests/EngineTests/EngineTests.csproj" />
+  </Folder>
 </Solution>
