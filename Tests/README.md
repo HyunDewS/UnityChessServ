@@ -7,6 +7,8 @@
 
 필요한 것: .NET 10 SDK, Python 3.9 이상 (추가 패키지 없음)
 
+두 테스트는 GitHub Actions([`../.github/workflows/tests.yml`](../.github/workflows/tests.yml))로 push할 때마다 자동 실행됩니다.
+
 ## EngineTests: 규칙 엔진
 
 서버의 `UnityChessServ/Chess` 코드를 그대로 가져와 컴파일합니다. Unity 클라이언트의 `Assets/Scripts/Chess`와 같은 파일이라 양쪽을 함께 검증합니다.

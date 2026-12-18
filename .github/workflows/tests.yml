@@ -1,0 +1,35 @@
+# 코드를 push하거나 PR을 올릴 때마다 테스트를 자동으로 실행한다.
+# 1) 규칙 엔진 테스트 50개  2) 게임 서버 통합 시나리오 76개
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:        # Actions 탭에서 수동 실행도 가능
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: .NET 10 설치
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Python 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 규칙 엔진 테스트 (50개)
+        run: dotnet run --project Tests/EngineTests -c Release
+
+      - name: 서버 통합 테스트 (76개)
+        run: python Tests/Integration/run_integration.py

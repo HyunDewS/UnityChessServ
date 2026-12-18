@@ -1,5 +1,7 @@
 # UnityChessServ
 
+[![Tests](https://github.com/HyunDewS/UnityChessServ/actions/workflows/tests.yml/badge.svg)](https://github.com/HyunDewS/UnityChessServ/actions/workflows/tests.yml)
+
 [UnityChess](https://github.com/HyunDewS/UnityChess) 온라인 체스의 **실시간 게임 서버**입니다. C# `TcpListener`로 Unity 클라이언트와 바이너리 패킷을 주고받으며 로비, 방, 대국, 체스 시계, 재접속을 처리합니다.
 계정과 대국 결과 저장, ELO 계산은 [Spring API](https://github.com/HyunDewS/UnityChessAPI)에 맡기고, 이 서버는 실시간 처리만 담당합니다.
 
@@ -85,6 +87,7 @@ TCP는 메시지 경계를 보장하지 않으므로, 받은 데이터를 누적
 ## 테스트
 
 자세한 내용은 [Tests/README.md](Tests/README.md)에 있습니다.
+GitHub Actions([`.github/workflows/tests.yml`](.github/workflows/tests.yml))가 `main`에 push하거나 PR을 올릴 때마다 두 테스트를 자동으로 실행합니다. 결과는 위 배지와 Actions 탭에서 볼 수 있습니다.
 
 | 테스트 | 확인하는 것 | 실행 (저장소 최상위에서) |
 | --- | --- | --- |
